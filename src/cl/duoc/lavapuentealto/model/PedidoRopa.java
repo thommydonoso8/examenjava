@@ -26,4 +26,9 @@ public class PedidoRopa extends Pedido {
     public String getTipoTela() {
         return tipoTela;
     }
+
+    @Override
+    public double calcularCosto() {
+        return kg * 2500;
+    }
 }

@@ -54,4 +54,6 @@ public abstract class Pedido {
     public boolean isEntregado() {
         return estado == EstadoPedido.ENTREGADO;
     }
+
+    public abstract double calcularCosto();
 }

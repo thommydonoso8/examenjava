@@ -26,4 +26,14 @@ public class PedidoCobertor extends Pedido {
     public String getTemporada() {
         return temporada;
     }
+
+    @Override
+    public double calcularCosto() {
+        return switch (plazas) {
+            case "1 plaza" -> 9000;
+            case "2 plazas" -> 12000;
+            case "King" -> 15000;
+            default -> throw new IllegalStateException("Plazas de cobertor desconocidas.");
+        };
+    }
 }
