@@ -29,11 +29,12 @@ public class PedidoCobertor extends Pedido {
 
     @Override
     public double calcularCosto() {
-        return switch (plazas) {
-            case "1 plaza" -> 9000;
-            case "2 plazas" -> 12000;
-            case "King" -> 15000;
-            default -> throw new IllegalStateException("Plazas de cobertor desconocidas.");
-        };
+        if (plazas.equals("1 plaza")) {
+            return 9000;
+        } else if (plazas.equals("2 plazas")) {
+            return 12000;
+        } else {
+            return 15000;
+        }
     }
 }
