@@ -3,28 +3,44 @@ package cl.duoc.lavapuentealto.model;
 import java.time.LocalDate;
 
 public class PedidoCobertor extends Pedido {
-    private final String plazas;
-    private final String temporada;
+    private String plazas;
+    private String temporada;
 
     public PedidoCobertor(String codigo, Cliente cliente, LocalDate fechaIngreso,
                       String descripcion, int cantidadRopa, String plazas, String temporada) {
         super(codigo, "CB", cliente, fechaIngreso, descripcion, cantidadRopa);
-        if (!"1 plaza".equals(plazas) && !"2 plazas".equals(plazas) && !"King".equals(plazas)) {
-            throw new IllegalArgumentException("Seleccione 1 plaza, 2 plazas o King.");
-        }
-        if (!"verano".equals(temporada) && !"invierno".equals(temporada) && !"todo el año".equals(temporada)) {
-            throw new IllegalArgumentException("Seleccione verano, invierno o todo el año.");
-        }
-        this.plazas = plazas;
-        this.temporada = temporada;
+        setPlazas(plazas);
+        setTemporada(temporada);
     }
 
     public String getPlazas() {
         return plazas;
     }
 
+    public void setPlazas(String plazas) {
+        if (!"1 plaza".equals(plazas) && !"2 plazas".equals(plazas) && !"King".equals(plazas)) {
+            throw new IllegalArgumentException("Seleccione 1 plaza, 2 plazas o King.");
+        }
+        this.plazas = plazas;
+    }
+
     public String getTemporada() {
         return temporada;
+    }
+
+    public void setTemporada(String temporada) {
+        if (!"verano".equals(temporada) && !"invierno".equals(temporada) && !"todo el año".equals(temporada)) {
+            throw new IllegalArgumentException("Seleccione verano, invierno o todo el año.");
+        }
+        this.temporada = temporada;
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() + "PedidoCobertor{" +
+                "plazas=" + plazas +
+                ", temporada=" + temporada +
+                '}';
     }
 
     @Override

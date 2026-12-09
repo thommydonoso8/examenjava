@@ -1,30 +1,31 @@
 package cl.duoc.lavapuentealto.model;
 
 import java.time.LocalDate;
-import java.util.Objects;
 
 public abstract class Pedido {
     private final String codigo;
-    private final Cliente cliente;
-    private final LocalDate fechaIngreso;
-    private final String descripcion;
-    private final int cantidadRopa;
-    private EstadoPedido estado;
+    protected Cliente cliente;
+    protected LocalDate fechaIngreso;
+    protected String descripcion;
+    protected int cantidadRopa;
+    protected String estado;
 
     protected Pedido(String codigo, String prefijo, Cliente cliente, LocalDate fechaIngreso,
                      String descripcion, int cantidadRopa) {
-        if (codigo == null || !codigo.matches(prefijo + "[0-9]{4}")) {
-            throw new IllegalArgumentException("El código debe empezar con " + prefijo + " y tener cuatro dígitos.");
+        if (codigo == null || codigo.length() != 6 || !codigo.startsWith(prefijo)) {
+            throw new IllegalArgumentException("Ingrese el prefijo del pedido y cuatro dígitos.");
         }
-        if (cantidadRopa < 1 || cantidadRopa > 50) {
-            throw new IllegalArgumentException("La cantidad de ropa debe estar entre 1 y 50.");
+        for (int i = 2; i < codigo.length(); i++) {
+            if (codigo.charAt(i) < '0' || codigo.charAt(i) > '9') {
+                throw new IllegalArgumentException("El código debe terminar en cuatro dígitos.");
+            }
         }
         this.codigo = codigo;
-        this.cliente = Objects.requireNonNull(cliente, "Ingrese un cliente.");
-        this.fechaIngreso = Objects.requireNonNull(fechaIngreso, "Ingrese la fecha.");
-        this.descripcion = Objects.requireNonNull(descripcion, "Ingrese la descripción.");
-        this.cantidadRopa = cantidadRopa;
-        this.estado = EstadoPedido.RECIBIDO;
+        setCliente(cliente);
+        setFechaIngreso(fechaIngreso);
+        setDescripcion(descripcion);
+        setCantidadRopa(cantidadRopa);
+        this.estado = "Recibido";
     }
 
     public String getCodigo() {
@@ -35,24 +36,64 @@ public abstract class Pedido {
         return cliente;
     }
 
+    public void setCliente(Cliente cliente) {
+        if (cliente == null) {
+            throw new IllegalArgumentException("Ingrese un cliente.");
+        }
+        this.cliente = cliente;
+    }
+
     public LocalDate getFechaIngreso() {
         return fechaIngreso;
+    }
+
+    public void setFechaIngreso(LocalDate fechaIngreso) {
+        if (fechaIngreso == null) {
+            throw new IllegalArgumentException("Ingrese la fecha.");
+        }
+        this.fechaIngreso = fechaIngreso;
     }
 
     public String getDescripcion() {
         return descripcion;
     }
 
+    public void setDescripcion(String descripcion) {
+        if (descripcion == null) {
+            throw new IllegalArgumentException("Ingrese la descripción.");
+        }
+        this.descripcion = descripcion;
+    }
+
     public int getCantidadRopa() {
         return cantidadRopa;
     }
 
-    public EstadoPedido getEstado() {
+    public void setCantidadRopa(int cantidadRopa) {
+        if (cantidadRopa < 1 || cantidadRopa > 50) {
+            throw new IllegalArgumentException("La cantidad de ropa debe estar entre 1 y 50.");
+        }
+        this.cantidadRopa = cantidadRopa;
+    }
+
+    public String getEstado() {
         return estado;
     }
 
     public boolean isEntregado() {
-        return estado == EstadoPedido.ENTREGADO;
+        return "Entregado".equals(estado);
+    }
+
+    @Override
+    public String toString() {
+        return "Pedido{" +
+                "codigo=" + codigo +
+                ", cliente=" + cliente +
+                ", fechaIngreso=" + fechaIngreso +
+                ", descripcion=" + descripcion +
+                ", cantidadRopa=" + cantidadRopa +
+                ", estado=" + estado +
+                '}';
     }
 
     public abstract double calcularCosto();
