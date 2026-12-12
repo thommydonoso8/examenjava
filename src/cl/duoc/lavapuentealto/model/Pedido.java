@@ -80,6 +80,17 @@ public abstract class Pedido {
         return estado;
     }
 
+    public void setEstado(String estado) {
+        if (!"Recibido".equals(estado) &&
+                !"En lavado".equals(estado) &&
+                !"Listo".equals(estado) &&
+                !"Entregado".equals(estado)) {
+            throw new IllegalArgumentException("Estado inválido.");
+        }
+
+        this.estado = estado;
+    }
+
     public boolean isEntregado() {
         return "Entregado".equals(estado);
     }
