@@ -44,6 +44,18 @@ public class PedidoCobertor extends Pedido {
     }
 
     @Override
+    public double calcularHorasSecado() {
+        int horasBase = 4;
+        if (plazas.equals("1 plaza")) {
+            return horasBase + 1;
+        } else if (plazas.equals("2 plazas")) {
+            return horasBase + 2;
+        } else {
+            return horasBase + 3;
+        }
+    }
+
+    @Override
     public double calcularCosto() {
         if (plazas.equals("1 plaza")) {
             return 9000;

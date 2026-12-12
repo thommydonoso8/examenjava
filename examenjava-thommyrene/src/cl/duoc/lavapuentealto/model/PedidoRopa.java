@@ -44,6 +44,11 @@ public class PedidoRopa extends Pedido {
     }
 
     @Override
+    public double calcularHorasSecado() {
+        return kg;
+    }
+
+    @Override
     public double calcularCosto() {
         return kg * 2500;
     }

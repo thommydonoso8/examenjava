@@ -2,7 +2,7 @@ package cl.duoc.lavapuentealto.model;
 
 import java.time.LocalDate;
 
-public abstract class Pedido {
+public abstract class Pedido implements Secable {
     private final String codigo;
     protected Cliente cliente;
     protected LocalDate fechaIngreso;
@@ -59,10 +59,13 @@ public abstract class Pedido {
     }
 
     public void setDescripcion(String descripcion) {
-        if (descripcion == null) {
+        if (descripcion == null || descripcion.isBlank()) {
             throw new IllegalArgumentException("Ingrese la descripción.");
         }
-        this.descripcion = descripcion;
+        if (descripcion.trim().length() > 200) {
+            throw new IllegalArgumentException("Use hasta 200 caracteres para la descripción.");
+        }
+        this.descripcion = descripcion.trim();
     }
 
     public int getCantidadRopa() {
