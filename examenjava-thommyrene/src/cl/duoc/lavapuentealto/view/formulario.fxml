@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.lavapuentealto.controller.FormularioController"
+      prefWidth="298" spacing="5">
+    <padding><Insets top="10" bottom="10" left="20" right="20"/></padding>
+    <Label fx:id="labelTitulo" text="Nuevo pedido"><font><Font name="System Bold" size="18"/></font></Label>
+    <Label text="Tipo de pedido"/><ComboBox fx:id="comboBoxTipo" maxWidth="Infinity" onAction="#cambiarTipo"/>
+    <Label text="Código"/><TextField fx:id="txtCodigo"  promptText="RP0001"/>
+    <Label text="Cliente"/><ComboBox fx:id="comboBoxCliente" maxWidth="Infinity" promptText="Seleccione cliente"/>
+    <Label text="Descripción"/><TextField fx:id="txtDescripcion"  />
+    <Label text="Cantidad de prendas"/><TextField fx:id="txtCantidad"  promptText="1 a 50"/>
+    <Label text="Fecha de ingreso"/><DatePicker fx:id="fechaIngreso" maxWidth="Infinity" editable="false"/>
+    <Label text="Estado"/><ComboBox fx:id="comboBoxEstado" maxWidth="Infinity" />
+    <VBox fx:id="vboxRopa" spacing="5">
+    <Label text="Peso (kg)"/><TextField fx:id="txtKg"  promptText="1 a 15"/>
+    <Label text="Tipo de tela"/><ComboBox fx:id="comboBoxTela" maxWidth="Infinity" />
+    </VBox>
+    <VBox fx:id="vboxCobertor" visible="false" managed="false" spacing="5">
+    <Label text="Plazas"/><ComboBox fx:id="comboBoxPlazas" maxWidth="Infinity" />
+    <Label text="Temporada"/><ComboBox fx:id="comboBoxTemporada" maxWidth="Infinity" />
+    </VBox>
+    <HBox spacing="8" alignment="CENTER">
+        <Button fx:id="buttonRegistrar" text="Registrar" onAction="#registrarPedido" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+        <Button fx:id="buttonModificar" text="Modificar" onAction="#modificarPedido" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+    </HBox>
+    <HBox spacing="8">
+        <Button fx:id="buttonEliminar" text="Eliminar" onAction="#eliminarPedido" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+        <Button text="Limpiar" onAction="#limpiar" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+    </HBox>
+</VBox>
+
