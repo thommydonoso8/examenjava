@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.lavapuentealto.controller.ClienteController" spacing="9" prefWidth="380">
+    <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
+    <Label text="Nuevo cliente"><font><Font name="System Bold" size="18"/></font></Label>
+    <Label text="RUT"/>
+    <TextField fx:id="txtRut" promptText="11111111-1"/>
+    <Label text="Nombre completo"/>
+    <TextField fx:id="txtNombre"/>
+    <Label text="Teléfono"/>
+    <TextField fx:id="txtTelefono" promptText="912345678"/>
+    <Label fx:id="labelMensaje" wrapText="true" minHeight="40" maxWidth="340"/>
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <Button fx:id="buttonCancelar" text="Cancelar" cancelButton="true" onAction="#cerrar"/>
+        <Button fx:id="buttonGuardarCliente" text="Registrar" defaultButton="true" onAction="#registrarCliente"/>
+    </HBox>
+</VBox>
