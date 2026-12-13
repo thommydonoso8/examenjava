@@ -9,3 +9,9 @@
     -fx-background-radius: 5;
     -fx-font-weight: bold;
 }
+#labelMensaje{
+    -fx-font-size	:14px;
+    -fx-font-weight	:bold;
+    -fx-text-fill	:#334155;
+
+}
