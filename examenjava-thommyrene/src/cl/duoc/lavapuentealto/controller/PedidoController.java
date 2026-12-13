@@ -16,7 +16,7 @@ public class PedidoController {
     @FXML private Label lblCantidad, labelMensaje;
     @FXML private FormularioController formularioController;
     @FXML private TableView<Pedido> tablaPedidos;
-    @FXML private TableColumn<Pedido, String> colCodigo, colTipo, colCliente, colEstado, colSecado, colCosto;
+    @FXML private TableColumn<Pedido, String> colCodigo, colTipo, colCliente, colEstado, colSecado, colDescuento, colCosto;
 
     private final PedidoRepository repository = new PedidoRepository(new PedidoDAOImpl());
     private final NumberFormat formato = NumberFormat.getNumberInstance(Locale.forLanguageTag("es-CL"));
@@ -31,8 +31,10 @@ public class PedidoController {
         colEstado.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getEstado()));
         colSecado.setCellValueFactory(d -> new SimpleStringProperty(
                 formato.format(d.getValue().calcularHorasSecado()) + " h"));
+        colDescuento.setCellValueFactory(d -> new SimpleStringProperty(
+                d.getValue().tieneDescuento() ? "10 %" : "0 %"));
         colCosto.setCellValueFactory(d -> new SimpleStringProperty(
-                "$" + formato.format(d.getValue().calcularCosto())));
+                "$" + formato.format(d.getValue().calcularCostoFinal())));
         tablaPedidos.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         txtBuscar.textProperty().addListener((campo, anterior, nuevo) -> buscar());
         formularioController.conectar(this);

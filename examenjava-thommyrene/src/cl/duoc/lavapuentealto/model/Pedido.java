@@ -117,4 +117,21 @@ public abstract class Pedido implements Secable {
     }
 
     public abstract double calcularCosto();
+
+    private boolean descuento;
+
+    public void setDescuento(boolean descuento) {
+        this.descuento = descuento;
+    }
+
+    public boolean tieneDescuento() {
+        return descuento;
+    }
+
+    public double calcularCostoFinal() {
+        if (descuento) {
+            return calcularCosto() * 0.90;
+        }
+        return calcularCosto();
+    }
 }

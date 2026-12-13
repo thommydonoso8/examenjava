@@ -4,7 +4,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Font?>
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="cl.duoc.lavapuentealto.controller.ClienteController" spacing="9" prefWidth="380">
+      stylesheets="@lavanderia.css" fx:controller="cl.duoc.lavapuentealto.controller.ClienteController" spacing="9" prefWidth="380">
     <padding><Insets top="20" bottom="20" left="20" right="20"/></padding>
     <Label text="Nuevo cliente"><font><Font name="System Bold" size="18"/></font></Label>
     <Label text="RUT"/>

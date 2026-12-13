@@ -4,9 +4,9 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.text.Font?>
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="cl.duoc.lavapuentealto.controller.PedidoController"
+      stylesheets="@lavanderia.css" fx:controller="cl.duoc.lavapuentealto.controller.PedidoController"
       prefWidth="1150" prefHeight="820">
-    <top><HBox alignment="CENTER">
+    <top><HBox alignment="CENTER" styleClass="cabecera">
         <padding><Insets top="20" bottom="20"/></padding>
         <Label text="Sistema de Gestión de Pedidos - LavaPuenteAlto"><font><Font name="System Bold" size="24"/></font></Label>
     </HBox></top>
@@ -16,6 +16,7 @@
     <center><VBox spacing="15">
         <padding><Insets top="10" bottom="10" left="10" right="20"/></padding>
         <Label text="Listado de pedidos"><font><Font name="System Bold" size="18"/></font></Label>
+        <Label text="10 % de descuento en todos los pedidos de un cliente a partir del tercero." wrapText="true"/>
         <HBox spacing="10" alignment="CENTER_LEFT">
             <TextField fx:id="txtBuscar" promptText="Código o nombre del cliente" HBox.hgrow="ALWAYS"/>
             <Button text="Buscar" onAction="#buscar"/>
@@ -24,16 +25,17 @@
     <TableView fx:id="tablaPedidos" VBox.vgrow="ALWAYS">
         <placeholder><Label text="No hay pedidos para mostrar"/></placeholder>
         <columns>
-            <TableColumn fx:id="colCodigo" text="Código" prefWidth="110"/>
-            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="130"/>
-            <TableColumn fx:id="colCliente" text="Cliente" prefWidth="235"/>
-            <TableColumn fx:id="colEstado" text="Estado" prefWidth="140"/>
-            <TableColumn fx:id="colSecado" text="Secado" prefWidth="110" sortable="false"/>
-            <TableColumn fx:id="colCosto" text="Costo" prefWidth="130" sortable="false"/>
+            <TableColumn fx:id="colCodigo" text="Código" prefWidth="85"/>
+            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="100"/>
+            <TableColumn fx:id="colCliente" text="Cliente" prefWidth="175"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="105"/>
+            <TableColumn fx:id="colSecado" text="Secado" prefWidth="85" sortable="false"/>
+            <TableColumn fx:id="colDescuento" text="Descuento" prefWidth="100" sortable="false"/>
+            <TableColumn fx:id="colCosto" text="Costo final" prefWidth="130" sortable="false"/>
         </columns>
     </TableView>
     </VBox></center>
-    <bottom><HBox alignment="CENTER_LEFT">
+    <bottom><HBox styleClass="pie" alignment="CENTER_LEFT">
         <padding><Insets top="15" bottom="15" left="20" right="20"/></padding>
         <Label fx:id="labelMensaje" text="Seleccione un pedido para modificarlo." wrapText="true"/>
         <Region HBox.hgrow="ALWAYS"/>
