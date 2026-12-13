@@ -1,3 +1,11 @@
 .cabecera {
     -fx-background-color: lightblue;
+
+}
+
+.button {
+    -fx-background-color: steelblue;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+    -fx-font-weight: bold;
 }
