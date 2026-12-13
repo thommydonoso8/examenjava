@@ -11,6 +11,7 @@
     <Label text="Tipo de pedido"/><ComboBox fx:id="comboBoxTipo" maxWidth="Infinity" onAction="#cambiarTipo"/>
     <Label text="Código"/><TextField fx:id="txtCodigo"  promptText="RP0001"/>
     <Label text="Cliente"/><ComboBox fx:id="comboBoxCliente" maxWidth="Infinity" promptText="Seleccione cliente"/>
+    <Button fx:id="buttonNuevoCliente" text="Nuevo cliente" maxWidth="Infinity" onAction="#nuevoCliente"/>
     <Label text="Descripción"/><TextField fx:id="txtDescripcion"  />
     <Label text="Cantidad de prendas"/><TextField fx:id="txtCantidad"  promptText="1 a 50"/>
     <Label text="Fecha de ingreso"/><DatePicker fx:id="fechaIngreso" maxWidth="Infinity" editable="false"/>

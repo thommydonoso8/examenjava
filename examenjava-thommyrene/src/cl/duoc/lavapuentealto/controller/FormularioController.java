@@ -4,6 +4,11 @@ import cl.duoc.lavapuentealto.dao.ClienteDAOImpl;
 import cl.duoc.lavapuentealto.model.*;
 import cl.duoc.lavapuentealto.repository.ClienteRepository;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import javafx.stage.Modality;
+import java.io.IOException;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import java.time.LocalDate;
@@ -25,6 +30,13 @@ public class FormularioController {
 
     void conectar(PedidoController principal) {
         this.principal = principal;
+        fechaIngreso.setDayCellFactory(calendario -> new DateCell() {
+            @Override
+            public void updateItem(LocalDate dia, boolean vacio) {
+                super.updateItem(dia, vacio);
+                setDisable(vacio || dia == null || dia.isAfter(LocalDate.now()));
+            }
+        });
         comboBoxTipo.getItems().addAll("Ropa", "Cobertor");
         comboBoxEstado.getItems().addAll("Recibido", "En lavado", "Listo", "Entregado");
         comboBoxTela.getItems().addAll("algodón", "lana", "sintética");
@@ -152,4 +164,31 @@ public class FormularioController {
             principal.eliminar(seleccionado.getCodigo());
         }
     }
+
+    @FXML
+    private void nuevoCliente() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/duoc/lavapuentealto/view/cliente-view.fxml"));
+            Stage ventana = new Stage();
+            ventana.setScene(new Scene(loader.load()));
+            ventana.setTitle("LavaPuenteAlto | Nuevo cliente");
+            ventana.initOwner(comboBoxCliente.getScene().getWindow());
+            ventana.initModality(Modality.WINDOW_MODAL);
+
+            ClienteController controller = loader.getController();
+            controller.setRepository(clientesRepo);
+            ventana.showAndWait();
+
+            Cliente cliente = controller.getRegistrado();
+            if (cliente != null) {
+                clientes.add(cliente);
+                comboBoxCliente.getItems().add(cliente.getNombreCompleto() + " - " + cliente.getRut());
+                comboBoxCliente.getSelectionModel().selectLast();
+                principal.mensaje("Cliente registrado y seleccionado.");
+            }
+        } catch (IOException ex) {
+            principal.mensaje("No se pudo abrir la ventana de clientes.");
+        }
+    }
+
 }

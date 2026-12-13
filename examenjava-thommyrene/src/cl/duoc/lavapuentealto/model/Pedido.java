@@ -54,6 +54,12 @@ public abstract class Pedido implements Secable {
         this.fechaIngreso = fechaIngreso;
     }
 
+    public void validarFechaIngreso() {
+        if (fechaIngreso.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("La fecha de ingreso debe ser hoy o una fecha anterior.");
+        }
+    }
+
     public String getDescripcion() {
         return descripcion;
     }

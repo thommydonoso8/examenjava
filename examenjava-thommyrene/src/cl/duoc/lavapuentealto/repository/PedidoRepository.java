@@ -17,10 +17,12 @@ public class PedidoRepository {
     }
 
     public boolean agregarPedido(Pedido p) {
+        p.validarFechaIngreso();
         return dao.agregarPedido(p);
     }
 
     public boolean modificarPedido(Pedido p) {
+        p.validarFechaIngreso();
         return dao.modificarPedido(p);
     }
 
